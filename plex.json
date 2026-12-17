@@ -1,7 +1,7 @@
 {
   "id": "plex",
   "name": "Plex",
-  "version": 3,
+  "version": 9,
   "transport": "rest",
   "auth": {
     "type": "header",
@@ -27,10 +27,12 @@
             "actor": "{actorId}",
             "sort": "{sortField}:{sortDirection}",
             "userRating>=": "{minRating}",
-            "X-Plex-Container-Size": "500"
+            "X-Plex-Container-Start": "{startIndex}",
+            "X-Plex-Container-Size": "{perPage}"
           }
         },
         "itemsPath": "MediaContainer.Metadata",
+        "totalCountPath": "MediaContainer.totalSize",
         "itemMapping": {
           "id": "ratingKey",
           "title": "title",
