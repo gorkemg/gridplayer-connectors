@@ -28,6 +28,9 @@ GridPlayer's own settings; nothing here embeds one.
   by GridPlayer 1.4 and later; older builds ignore it and play the original
   file as before). Plex's HLS uses MPEG-TS segments, so HEVC video in such a
   file may be transcoded to H.264 by your server rather than copied.
+  Since format v9 it pages large libraries by offset and describes its start
+  page: "Continue watching" with progress, then one shelf per library, with
+  posters for films and shows and stills for episodes.
 - [`tmdb.json`](tmdb.json) — [TMDB](https://www.themoviedb.org) (title
   metadata only, no browsing). Server URL: `https://api.themoviedb.org/3`.
   API key: a personal, free "Developer" API key from your own TMDB account's

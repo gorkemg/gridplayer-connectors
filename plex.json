@@ -55,7 +55,13 @@
           "frameRatePath": "Media[0].videoFrameRate",
           "widthPath": "Media[0].width",
           "heightPath": "Media[0].height",
-          "containerPath": "Media[0].container"
+          "containerPath": "Media[0].container",
+          "yearPath": "year",
+          "resumePositionPath": "viewOffset",
+          "resumePositionDivisor": 1000,
+          "parentTitlePath": "grandparentTitle",
+          "parentIndexPath": "parentIndex",
+          "indexPath": "index"
         },
         "sortFieldMap": { "name": "titleSort", "date": "addedAt" }
       },
@@ -142,6 +148,52 @@
       }
     ],
     "containerTypeValues": null,
+    "presentation": {
+      "layout": "home",
+      "artwork": { "aspect": "2:3", "aspectByKind": { "episode": "16:9", "video": "16:9", "folder": "16:9" } },
+      "itemKind": {
+        "map": {
+          "movie": "movie", "show": "series", "season": "season", "episode": "episode",
+          "collection": "collection", "clip": "video"
+        }
+      },
+      "shelves": [
+        {
+          "id": "continueWatching",
+          "title": "continueWatching",
+          "rest": {
+            "listRequest": {
+              "method": "GET",
+              "path": "hubs/continueWatching/items",
+              "query": { "X-Plex-Container-Start": "0", "X-Plex-Container-Size": "{perPage}" }
+            },
+            "itemsPath": "MediaContainer.Metadata",
+            "itemMapping": {
+              "id": "ratingKey",
+              "title": "title",
+              "durationPath": "duration",
+              "durationDivisor": 1000,
+              "fileSizePath": "Media[0].Part[0].size",
+              "screenshotURLPath": "thumb",
+              "streamURLPath": "Media[0].Part[0].key",
+              "typePath": "type",
+              "coverURLPath": "art",
+              "videoCodecPath": "Media[0].videoCodec",
+              "widthPath": "Media[0].width",
+              "heightPath": "Media[0].height",
+              "containerPath": "Media[0].container",
+              "yearPath": "year",
+              "resumePositionPath": "viewOffset",
+              "resumePositionDivisor": 1000,
+              "parentTitlePath": "grandparentTitle",
+              "parentIndexPath": "parentIndex",
+              "indexPath": "index"
+            }
+          }
+        },
+        { "id": "libraries", "forEachCategory": "Libraries", "sortField": "date", "sortDirection": "desc" }
+      ]
+    },
     "maxRatingFilter": 5,
     "ratingFilterScale": 2
   },
